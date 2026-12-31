@@ -1,5 +1,2 @@
 node_modules/
 @girs/
-src/
-pkg/
-*.pkg.tar.zst
