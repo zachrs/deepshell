@@ -1,0 +1,15 @@
+[Unit]
+Description=Deepshell, an aesthetic shell for Hyprland
+PartOf=graphical-session.target
+Requires=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=simple
+ExecStart=deepshell
+Slice=session.slice
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

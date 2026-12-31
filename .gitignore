@@ -1,5 +1,5 @@
 node_modules/
 @girs/
-config.json
-shell
-restart.sh
+src/
+pkg/
+*.pkg.tar.zst
