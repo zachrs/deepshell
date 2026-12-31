@@ -1,5 +1,5 @@
 import { readFile } from "ags/file"
-import GLib from "gi://GLib?version=2.0";
+import GLib from "gi://GLib";
 
 export type Config = {
   workspaces: number,
