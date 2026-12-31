@@ -1,0 +1,29 @@
+import { readFile } from "ags/file"
+import GLib from "gi://GLib?version=2.0";
+
+export type Config = {
+  workspaces: number,
+  motdExec?: string,
+  weather: {
+    latitude: number,
+    longitude: number,
+  },
+}
+
+export function loadConfig(path?: string): Config {
+  const config_home = GLib.getenv('XDG_CONFIG_HOME');
+  try {
+    const config = readFile(path ?? `${config_home}/shell/config.json`);
+    return JSON.parse(config);
+  } catch (message) {
+    printerr(message);
+    return {
+      workspaces: 5,
+      weather: {
+        latitude: 0,
+        longitude: 0,
+      }
+    };
+  }
+}
+
