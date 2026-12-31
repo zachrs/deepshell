@@ -1,0 +1,82 @@
+# Deepshell
+
+A Hyprland shell.
+
+## Installation
+
+### Arch
+
+This package is not currently on the AUR. However, the PKGBUILD is provided in this repository.
+
+Using `paru`:
+```
+$ mkdir /tmp/deepshell && cd /tmp/deepshell
+$ curl https://raw.githubusercontent.com/zachrs/deepshell/refs/heads/main/PKGBUILD -o PKGBUILD
+$ paru -Bi .
+```
+
+`yay` users can replace `paru` with `yay`.
+
+If you prefer to not use an AUR helper, install the following AUR packages before running `makepkg -i`:
+
+- `libcava`
+- `aylurs-gtk-shell-git`
+- `libastal-meta`
+
+## Usage
+
+`uwsm` users can use the systemd service `deepshell.service` to autostart:
+
+```
+$ systemctl enable --now --user deepshell.service
+```
+
+If not using `uwsm`, autostart the executable when Hyprland starts:
+
+```lua
+hl.on('hyprland.start', function ()
+    hl.exec_cmd('deepshell')
+    -- ...
+)
+```
+
+If you want to make use of the blue light filter, configure [hyprshade](https://wiki.hypr.land/hypr-ecosystem/user/hyprsunset/).
+
+You may also want to disable animations on the notification window:
+
+```lua
+-- in hyprland.lua
+hl.layer_rule({ match = { namespace = 'notif-float' }, no_anim = true })
+```
+
+Please note that although this is a relatively complete shell, it is still missing a few features. Most notably:
+
+- Battery (e.g. battery percentage and power level)
+- Full Bluetooth connection and pairing support
+- Wi-Fi picker
+- Wallpaper picker
+
+Given with how difficult GTK theming is, your shell may look different than in the screenshots.
+If that's the case, try using [this theme](https://www.gnome-look.org/p/1715554/).
+
+## Configuring
+
+Configuration is done in `$XDG_CONFIG_HOME/deepshell/config.json`. If the file is does not exist or contains invalid JSON, a default will be used instead.
+
+```ts
+export type Config = {
+    // the number of workspaces to show (default 5)
+    workspaces: number,
+    // a motd executable to run whenever the shell starts, shown in the control center
+    // the stdout will be captured and displayed
+    motdExec?: string,
+    weather: {
+        // the latitude to use when querying weather information (default 0)
+        latitude: number,
+        // the longitude to use when querying weather information (default 0)
+        longitude: number,
+    },
+}
+```
+
+Note that a restart is required for configuration options to be updated.
