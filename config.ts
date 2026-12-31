@@ -11,9 +11,9 @@ export type Config = {
 }
 
 export function loadConfig(path?: string): Config {
-  const config_home = GLib.getenv('XDG_CONFIG_HOME');
+  const config_home = GLib.get_user_config_dir();
   try {
-    const config = readFile(path ?? `${config_home}/shell/config.json`);
+    const config = readFile(path ?? `${config_home}/deepshell/config.json`);
     return JSON.parse(config);
   } catch (message) {
     printerr(message);
