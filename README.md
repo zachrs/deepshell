@@ -2,6 +2,8 @@
 
 A Hyprland shell.
 
+<img width="1920" height="1080" alt="launcher" src="https://github.com/user-attachments/assets/a900a90a-ed1f-47a6-b0b4-4935de370107" />
+
 ## Installation
 
 ### Arch
