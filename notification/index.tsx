@@ -31,7 +31,7 @@ export default function Notification({ notification }: NotificationProps) {
         </box>
         <box orientation={Gtk.Orientation.VERTICAL} hexpand>
           <label cssClasses={['summary']} label={notification.summary} halign={Gtk.Align.START} wrap />
-          { notification.body && <label label={notification.body} halign={Gtk.Align.START} wrap /> }
+          { notification.body && <label useMarkup label={notification.body} halign={Gtk.Align.START} wrap /> }
         </box>
       </box>
       <box orientation={Gtk.Orientation.HORIZONTAL} spacing={2}>
