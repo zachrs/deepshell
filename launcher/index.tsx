@@ -5,6 +5,7 @@ import Adw from "gi://Adw";
 import Apps from "gi://AstalApps";
 import Pango from "gi://Pango";
 import { Accessor, createComputed, createEffect, createState, For } from "gnim";
+import { config } from "../app";
 
 type ApplicationProps = {
   app: Apps.Application,
@@ -39,7 +40,11 @@ export default function Launcher(gdkmonitor: Gdk.Monitor) {
   const [selected, setSelected] = createState(0);
 
   const launch = (app: Apps.Application) => {
-    execAsync(['uwsm', 'app', app.entry]);
+    if (config.uwsm) {
+      execAsync(['uwsm', 'app', app.entry]);
+    } else {
+      app.launch();
+    }
     setVisible(false);
   };
 

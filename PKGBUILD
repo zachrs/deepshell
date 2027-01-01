@@ -25,6 +25,9 @@ depends=(
 makedepends=(
   'git'
 )
+optdepends=(
+  'uwsm: launch applications using uwsm'
+)
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source=("git+${url}.git")

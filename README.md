@@ -49,6 +49,8 @@ To make the app launcher appear when pressing the Super (Win) key, use this keyb
 hl.bind('SUPER + SUPER_L', hl.dsp.exec_cmd('ags request toggle-launcher'), { release = true })
 ```
 
+The app launcher can also be toggled via ags: `ags request toggle-launcher`.
+
 If you want to make use of the blue light filter, configure [hyprshade](https://wiki.hypr.land/hypr-ecosystem/user/hyprsunset/).
 
 You may also want to disable animations on the notification window:
@@ -79,6 +81,9 @@ export type Config = {
     // a motd executable to run whenever the shell starts, shown in the control center
     // the stdout will be captured and displayed
     motdExec?: string,
+    // whether to launch applications using uwsm or not
+    // note that uwsm is required for this to function properly
+    uwsm?: boolean,
     weather: {
         // the latitude to use when querying weather information (default 0)
         latitude: number,

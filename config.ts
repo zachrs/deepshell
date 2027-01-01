@@ -4,6 +4,7 @@ import GLib from "gi://GLib";
 export type Config = {
   workspaces: number,
   motdExec?: string,
+  uwsm?: boolean,
   weather: {
     latitude: number,
     longitude: number,
