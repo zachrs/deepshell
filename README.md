@@ -62,7 +62,7 @@ hl.layer_rule({ match = { namespace = 'notif-float' }, no_anim = true })
 
 Please note that although this is a relatively complete shell, it is still missing a few features. Most notably:
 
-- Battery (e.g. battery percentage and power level)
+- Battery (e.g. battery percentage and power profile)
 - Full Bluetooth connection and pairing support
 - Wi-Fi picker
 - Wallpaper picker
