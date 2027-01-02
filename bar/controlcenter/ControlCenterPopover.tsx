@@ -63,7 +63,7 @@ function Home({ stack }: { stack: Gtk.Stack }) {
       <MicrophoneSlider />
       <label cssClasses={['notification-header']} label='Notifications' />
       <NotificationCenter />
-      {motd && <label label={motd} halign={Gtk.Align.START} wrap cssClasses={['motd']} />}
+      {motd && <label label={motd} xalign={0} maxWidthChars={1} wrapMode={Pango.WrapMode.WORD_CHAR} wrap cssClasses={['motd']} />}
     </box>
   );
 }
