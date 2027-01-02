@@ -2,11 +2,12 @@ import { Accessor, jsx } from 'ags';
 import { Gtk } from 'ags/gtk4';
 import giCairo from 'cairo';
 import Cava from 'gi://AstalCava'
+import { config } from '../../app';
 
 export default function Visualizer() {
   const cava = Cava.get_default()!;
   cava.alwaysMonitor = true;
-  cava.source = 'spotify';
+  if (config.visualizerSource) cava.source = config.visualizerSource;
   cava.noiseReduction = 0.4;
   cava.bars = 40;
   cava.stereo = false;

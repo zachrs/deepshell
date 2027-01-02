@@ -5,6 +5,7 @@ export type Config = {
   workspaces: number,
   motdExec?: string,
   uwsm?: boolean,
+  visualizerSource?: string,
   weather: {
     latitude: number,
     longitude: number,

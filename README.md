@@ -84,6 +84,9 @@ export type Config = {
     // whether to launch applications using uwsm or not
     // note that uwsm is required for this to function properly
     uwsm?: boolean,
+    // the audio source to use for the visualizer. leave blank to use 'auto'.
+    // refer to the Cava docs for examples on how to use this.
+    visualizerSource?: string,
     weather: {
         // the latitude to use when querying weather information (default 0)
         latitude: number,
